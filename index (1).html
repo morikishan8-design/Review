@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M.K. Mirror Repair - Leave a Review</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: linear-gradient(135deg, #111111 0%, #242424 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .card {
+      background: #ffffff;
+      max-width: 430px;
+      width: 100%;
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+      text-align: center;
+      border-top: 6px solid #f5b301;
+    }
+    .logo {
+      width: 140px;
+      height: auto;
+      margin: 0 auto 8px;
+      display: block;
+    }
+    .stars {
+      font-size: 26px;
+      color: #f5b301;
+      margin-bottom: 6px;
+      letter-spacing: 2px;
+    }
+    h1 {
+      font-size: 22px;
+      color: #111111;
+      margin-bottom: 4px;
+      font-weight: 800;
+    }
+    .tagline {
+      font-size: 13px;
+      color: #555555;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+    p.sub {
+      font-size: 13.5px;
+      color: #222222;
+      margin-bottom: 14px;
+      background: #fff8db;
+      border: 1px solid #f5d362;
+      padding: 10px 12px;
+      border-radius: 10px;
+      line-height: 1.4;
+    }
+    .option {
+      background: #fffdf5;
+      border: 1.5px solid #ead48b;
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .option:hover, .option:active {
+      border-color: #d49b00;
+      background: #fff3c4;
+      transform: translateY(-1px);
+    }
+    .option-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #a67600;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .option-text {
+      font-size: 13.5px;
+      color: #222222;
+      line-height: 1.45;
+    }
+    .refresh-btn {
+      background: #f8f9fa;
+      border: 1.5px dashed #b58300;
+      color: #7d5a00;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 6px 0 12px;
+      width: 100%;
+      transition: 0.2s;
+    }
+    .refresh-btn:hover {
+      background: #fff5d1;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(90deg, #111111 0%, #c99700 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn:hover {
+      opacity: 0.92;
+    }
+    .toast {
+      display: none;
+      margin: 8px 0 10px;
+      padding: 8px 12px;
+      background: #e6f4ea;
+      border: 1px solid #81c995;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #137333;
+      font-weight: 700;
+    }
+    .footer {
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: #888888;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="logo.png" alt="M.K. Mirror Repair Logo" class="logo" />
+
+    <div class="stars">★★★★★</div>
+    <h1>M.K. Mirror Repair</h1>
+    <div class="tagline">All Car Side Mirror Repairing &amp; Replacement</div>
+    <p class="sub">Koi pan ek review par tap karo — te automatic copy thay jase ane Google open thase.</p>
+
+    <div id="options-container"></div>
+
+    <button class="refresh-btn" onclick="renderRandomReviews()">↻ Bija review options jova mate tap karo</button>
+
+    <div class="toast" id="toast">✅ Copied! Opening Google Review...</div>
+
+    <a href="https://maps.app.goo.gl/jUAr5qNCecccXwvZ6?g_st=ac" class="btn" target="_blank">
+      Write my own review on Google →
+    </a>
+
+    <div class="footer">Thank you for choosing M.K. Mirror Repair!</div>
+  </div>
+
+  <script>
+    const GOOGLE_REVIEW_LINK = "https://maps.app.goo.gl/jUAr5qNCecccXwvZ6?g_st=ac";
+
+    // 60 alag-alag natural reviews
+    const ALL_REVIEWS = [
+      { title: "Best Mirror Repair", text: "Best place for car side mirror repair! My car mirror was damaged and they fixed it quickly at a very reasonable price. Highly recommended." },
+      { title: "Saved Money", text: "Instead of replacing the entire side mirror unit, M.K. Mirror Repair fixed it neatly and saved me a lot of money. Great work!" },
+      { title: "Fast & Clean Service", text: "Very fast and clean service. Got my car's side mirror repaired within no time. Finishing looks completely like new." },
+      { title: "Honest Pricing", text: "Honest advice and very reasonable pricing compared to the showroom. Definitely the go-to shop for any car mirror issue." },
+      { title: "All Car Models", text: "Excellent repairing work for all types of car mirrors. Staff is polite, experienced, and does genuine work." },
+      { title: "Mirror Glass Fix", text: "Got my broken side mirror glass replaced here. Perfect fitting and crystal-clear visibility. Very happy with the service!" },
+      { title: "Folding Motor Repair", text: "My car's auto-folding side mirror stopped working. They diagnosed the issue quickly and repaired it smoothly. Awesome experience." },
+      { title: "Highly Recommended", text: "Top-notch car mirror repairing service at M.K. Mirror Repair. Polite behaviour, quick turnaround, and value for money." },
+      { title: "Like Brand New", text: "I thought I had to buy a new mirror, but they repaired it so well that it looks brand new. Truly skilled team!" },
+      { title: "Quick Support", text: "Needed urgent mirror repair for my car and they handled it right away. Smooth and hassle-free experience." },
+      { title: "Reliable Work", text: "Very reliable and trustworthy shop for car side mirrors. Quality spare parts and proper fitting done with care." },
+      { title: "Short & Sweet", text: "Awesome service and genuine rates for car mirror repairing. Totally satisfied with the work at M.K. Mirror Repair!" },
+      { title: "Professional Team", text: "Good craftsmanship and professional attitude. They explained the problem clearly before starting the repair." },
+      { title: "Worth Visiting", text: "Great place for any side mirror damage or replacement. Good finishing, fair rate, and friendly staff. Worth visiting!" },
+      { title: "5 Star Experience", text: "Five-star experience at M.K. Mirror Repair! Quick job, sturdy fitting, and very budget-friendly." },
+      { title: "Indicator Light Repair", text: "My side mirror indicator was broken and water was getting inside. They fixed it properly and sealed it well. Great job!" },
+      { title: "Showroom Alternative", text: "The showroom quoted a huge amount for a full assembly, but M.K. Mirror Repair fixed it cleanly at a fraction of the cost." },
+      { title: "Perfect Finishing", text: "Really impressed with the finishing and fitting quality. You can't even tell the mirror was ever broken!" },
+      { title: "Mirror Cover Fitment", text: "Got a new side mirror cover fitted here. Exact match and very sturdy installation. Very happy with their work." },
+      { title: "Great Workmanship", text: "Skilled mechanics who really know how to handle car side mirrors—both manual and power-folding ones." },
+      { title: "Polite Staff", text: "Very humble and helpful owner and staff. They listen patiently and deliver exactly what is promised." },
+      { title: "Quick Turnaround", text: "Didn't have to wait long at all. My car's side mirror was repaired and ready in very little time." },
+      { title: "Genuine Parts", text: "They use genuine quality parts for mirror glass and motors. Solid work that actually lasts." },
+      { title: "Motor & Gear Fix", text: "The internal gear of my side mirror was jammed. They replaced the small gear instead of the whole mirror. Honest service!" },
+      { title: "Super Satisfied", text: "Super satisfied with the repair work on my car mirror. Fair pricing, neat work, and zero hassle." },
+      { title: "Best in Town", text: "Easily one of the best places for car side mirror repairing. Quick diagnosis and reliable solution." },
+      { title: "Smooth Folding", text: "Both my power-folding mirrors work smoothly again after getting them serviced at M.K. Mirror Repair." },
+      { title: "Budget Friendly", text: "Very affordable rates without compromising on quality. Definitely recommending M.K. Mirror Repair to friends and family." },
+      { title: "Neat & Tidy", text: "Clean workspace, careful handling of the car, and neat wiring work while fixing my side mirror." },
+      { title: "Trustworthy Shop", text: "Trustworthy shop with transparent pricing. No unnecessary extra charges—just good, honest mirror repair." },
+      { title: "Cracked Glass Replaced", text: "My mirror glass cracked after a minor bump. They replaced it on the spot with proper fitting. Great service!" },
+      { title: "Electrical Issue Solved", text: "The electrical adjustment on my side mirror wasn't working. They checked the wiring and fixed it in minutes." },
+      { title: "Value for Money", text: "True value for money! Quality repair at a much better price than buying a new mirror assembly." },
+      { title: "Friendly Experience", text: "Very friendly and cooperative team. They handled my car with care and finished the job nicely." },
+      { title: "Sturdy Fitting", text: "After repairing my loose side mirror, it feels rock solid with zero vibration while driving on the highway." },
+      { title: "Same Day Fix", text: "Dropped by with a broken side mirror and got it fixed the very same day. Really appreciate the quick help!" },
+      { title: "Expert Technicians", text: "You can tell they have years of experience with car mirrors. They spotted the exact issue immediately." },
+      { title: "Clean Wiring", text: "The indicator and folding motor wiring were damaged. They repaired everything neatly and tested it thoroughly." },
+      { title: "Great for SUVs & Sedans", text: "They handle everything from hatchbacks and sedans to SUVs. Got my car's mirror repaired without any issue." },
+      { title: "Zero Vibrations", text: "The mirror glass used to shake while driving. M.K. Mirror Repair fixed the fitting tightly—now it's completely steady." },
+      { title: "Saved Time & Cash", text: "Quick service saved both my time and money. Glad I visited M.K. Mirror Repair instead of going to the showroom." },
+      { title: "Clear Visibility", text: "Good quality replacement glass with clear reflection and zero distortion. Very happy with the result." },
+      { title: "No Hidden Charges", text: "Upfront pricing and honest work. They charged exactly what they quoted before starting the repair." },
+      { title: "Impressive Repair", text: "My side mirror bracket was badly cracked. I didn't think it could be repaired, but they did an amazing job!" },
+      { title: "Quick & Polite", text: "Polite behavior, fast service, and fair pricing. Everything you want from a reliable car repair shop." },
+      { title: "Recommended by Friends", text: "Visited M.K. Mirror Repair on a friend's recommendation and they completely lived up to the hype. Great work!" },
+      { title: "Smooth Operation", text: "My auto-fold mirror now opens and closes smoothly without making any weird grinding noise." },
+      { title: "Perfect Match", text: "The replaced mirror cap and glass match the original side perfectly. Awesome attention to detail." },
+      { title: "Hassle Free", text: "Smooth, hassle-free experience from start to finish. I'll definitely come back if I ever need mirror work." },
+      { title: "Top Quality Work", text: "Quality of repair is genuinely impressive. Worth every single rupee spent here." },
+      { title: "Fast Glass Change", text: "Took barely any time to replace my broken mirror glass. Clean work and very reasonable charges." },
+      { title: "Loose Mirror Fixed", text: "My car's left side mirror was hanging loose. They secured it properly and now it works just like factory fit." },
+      { title: "Honest Guidance", text: "They give honest guidance on whether a part needs repairing or replacing. Really trustworthy people." },
+      { title: "Good Stock", text: "They had the exact mirror parts ready for my car model, so the work was done quickly without waiting." },
+      { title: "Great Finishing", text: "Clean finish on the repaired mirror housing. You really have to look close to notice any work was done." },
+      { title: "Happy Customer", text: "One of the smoothest car repair experiences I've had. Left M.K. Mirror Repair as a very happy customer!" },
+      { title: "Reasonable Rates", text: "Best rates in the area for car side mirror repairing and glass replacement. Highly recommended!" },
+      { title: "Dependable Service", text: "Very dependable service. Whether it's a small glass crack or a motor issue, they know how to fix it right." },
+      { title: "Neat Installation", text: "Very neat installation of the new side mirror indicator. Checked everything twice before handing the car over." },
+      { title: "Will Visit Again", text: "Excellent service and genuine pricing. Will definitely recommend M.K. Mirror Repair to anyone needing mirror work." }
+    ];
+
+    function shuffle(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderRandomReviews() {
+      const container = document.getElementById('options-container');
+      const selected = shuffle(ALL_REVIEWS).slice(0, 4);
+      container.innerHTML = selected.map((r, idx) => `
+        <div class="option" onclick="copyAndGo(this)">
+          <div class="option-title">Option ${idx + 1} • ${r.title}</div>
+          <div class="option-text">${r.text}</div>
+        </div>
+      `).join('');
+    }
+
+    function copyAndGo(el) {
+      const text = el.querySelector('.option-text').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById('toast').style.display = 'block';
+        setTimeout(() => {
+          window.location.href = GOOGLE_REVIEW_LINK;
+        }, 900);
+      }).catch(() => {
+        window.location.href = GOOGLE_REVIEW_LINK;
+      });
+    }
+
+    renderRandomReviews();
+  </script>
+</body>
+</html>
